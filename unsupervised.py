@@ -44,8 +44,14 @@ def squared_distances(X, centers):
     |x - c|^2 = |x|^2 - 2 x.c + |c|^2. Rounding can make the second way return a tiny negative
     number, so clip the result at 0 if you use it.
     """
-    differences = X[:, None, :] - centers[None, :, :]
-    return (differences ** 2).sum(axis=2)
+    n = len(X)
+    k = len(centers)
+    distances = np.zeros((n, k))
+    for i in range(n):
+        for j in range(k):
+            distances[i, j] = np.sum((X[i] - centers[j]) ** 2)
+
+    return distances
 
 
 def assign_clusters(X, centers):
