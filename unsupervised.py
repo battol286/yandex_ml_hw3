@@ -71,7 +71,8 @@ def assign_clusters(X, centers):
     """
     distances = squared_distances(X, centers)
     labels = np.argmin(distances, axis=1)
-    return labels, distances[np.arange(len(X)), labels]
+    sq_dist = np.min(distances, axis=1)
+    return labels, sq_dist
 
 
 def update_centers(X, labels, n_clusters, sq_dist):
